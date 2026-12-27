@@ -91,6 +91,9 @@ jobs:
           done
           sudo ln -sf "$(command -v ccache)" /usr/lib/ccache/clang
 
+      - name: Suppress kernel localversion suffix
+        run: touch .scmversion
+
       - name: Run Build Script
         run: |
           chmod +x build.sh
