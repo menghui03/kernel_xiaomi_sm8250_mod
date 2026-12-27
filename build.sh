@@ -150,6 +150,7 @@ if [ $KSU_ENABLE -eq 1 ]; then
     # 导致检测软件误报 su 存在（详见 patch_sucompat.py）。补丁幂等，锚点失配即失败。
     echo "Hardening sucompat faccessat path..."
     python3 patch_sucompat.py KernelSU/kernel/feature/sucompat.c
+    git -C KernelSU update-index --assume-unchanged kernel/feature/sucompat.c 2>/dev/null || true
 else
     echo "KSU is disabled"
 fi
